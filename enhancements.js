@@ -48,8 +48,7 @@ function renderDashboardV2(){
 function rankLibraryCards(){
  const host=$('#formulaResults');if(!host)return;
  const pinned=read('priority',[]);
- const cards=[...host.querySelectorAll('.formula-card')];
- cards.forEach(card=>{
+ host.querySelectorAll('.formula-card').forEach(card=>{
   const save=card.querySelector('[data-save]');if(!save)return;
   const id=String(save.dataset.save);
   let pin=card.querySelector('[data-v2-pin]');
@@ -57,14 +56,6 @@ function rankLibraryCards(){
   pin.dataset.pin=id;pin.textContent=pinned.includes(id)?'★ Priority':'☆ Make priority';
   pin.classList.toggle('is-pinned',pinned.includes(id));
  });
- const score=card=>{
-  const id=String(card.querySelector('[data-save]')?.dataset.save||'');
-  const text=card.innerText.toLowerCase();
-  const terms=['work energy','rotational','circular','newton','momentum','kinematics','electrostatic','current electricity','magnetic','induction','thermodynamics','equilibrium','chemical bonding','mole concept','trigonometry','quadratic','sequence','binomial','permutation','combination','limit','derivative','integral','vector','probability','matrix','determinant'];
-  return (pinned.includes(id)?1000:0)+terms.reduce((n,w)=>n+(text.includes(w)?3:0),0);
- };
- const sorted=cards.slice().sort((a,b)=>score(b)-score(a));
- if(sorted.some((card,i)=>card!==cards[i]))host.append(...sorted);
 }
 function showRandom(f){
  f=f||randomFormula();if(!f)return;
