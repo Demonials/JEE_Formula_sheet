@@ -135,3 +135,11 @@ button,input,select,textarea{-webkit-tap-highlight-color:transparent}button:focu
 
 .avatar,.top-avatar,.profile-mini .avatar,.v2-profile-avatar,.v2-journey-avatar{overflow:hidden}
 .avatar img,.profile-mini .avatar img,.top-avatar img,.v2-profile-avatar img,.v2-journey-avatar img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;border-radius:inherit}
+
+/* FORMION brick mark */
+.brand-symbol{background:transparent;border-radius:0;overflow:visible}
+.brand-symbol img{display:block;width:100%;height:100%;object-fit:contain}
+.splash-mark{background:transparent;box-shadow:none;border-radius:0}
+.splash-mark .formion-mark-image{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 18px #176b5230)}
+.footer-right a,.footer-right button{margin-left:12px;color:var(--green);font:700 10px 'DM Sans';background:none;border:0;padding:0;text-decoration:none}
+.footer-right a:hover,.footer-right button:hover{text-decoration:underline}
