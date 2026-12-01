@@ -11,3 +11,24 @@ body[data-theme="midnight"]{background:#101d1b;color:#e7eee8}body[data-theme="mi
 @media(max-width:650px){.v2-priority,.v2-sounds,.v2-themes{grid-template-columns:1fr}.v2-mini-stats{grid-template-columns:1fr 1fr}.v2-random-card{grid-template-columns:1fr}.v2-random-card>button{grid-column:auto}.v2-focus-main{padding:17px}.v2-focus-controls{grid-template-columns:1fr 1fr}.v2-badges{grid-template-columns:1fr 1fr}.v2-section-head{align-items:flex-start}.v2-profile-layout{gap:12px}.v2-form-row{grid-template-columns:1fr 1fr}}
 
 .v2-pin-formula{border:1px solid #dce7dc!important;border-radius:7px!important;background:#f6faf3!important;color:#53715c!important;padding:7px 10px!important;font-size:10px!important;cursor:pointer}.v2-pin-formula.is-pinned{background:#e8f2d7!important;border-color:#a9c58d!important;color:#315e3c!important}body[data-theme="midnight"] .v2-pin-formula{background:#243d34!important;border-color:#3c594b!important;color:#d1e7b5!important}
+
+/* Chapter-wise formula archive and flashcard selector */
+#formulaResults{display:block}
+.chapter-group{margin:0 0 14px;border:1px solid #e1e9df;border-radius:13px;background:#fff;overflow:hidden}
+.chapter-group>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;cursor:pointer;background:#f7faf5}
+.chapter-group>summary::-webkit-details-marker{display:none}
+.chapter-group>summary>span{display:grid;gap:4px;min-width:0}
+.chapter-group>summary small{font-size:8px;letter-spacing:1.2px;color:#87958a}
+.chapter-group>summary b{font:800 14px Manrope;color:#294334}
+.chapter-group>summary em{font-style:normal;font-size:9px;color:#63816b;white-space:nowrap}
+.chapter-group>summary i{font-style:normal;color:#53745e;transition:transform .2s}
+.chapter-group:not([open])>summary i{transform:rotate(-90deg)}
+.chapter-formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.chapter-formulas .formula-card{min-width:0}
+.flash-toolbar{flex-wrap:wrap}
+#flashChapter{max-width:min(320px,100%);min-width:180px}
+body[data-theme="midnight"] .chapter-group{background:#1b302c;border-color:#304940}
+body[data-theme="midnight"] .chapter-group>summary{background:#233b34}
+body[data-theme="midnight"] .chapter-group>summary b{color:#e7eee8}
+body[data-theme="midnight"] .chapter-group>summary small,body[data-theme="midnight"] .chapter-group>summary em{color:#b4c7b7}
+@media(max-width:700px){.chapter-formulas{grid-template-columns:1fr}.chapter-group>summary{padding:13px}.chapter-formulas{padding:9px;gap:9px}#flashChapter{width:100%;max-width:none}}
