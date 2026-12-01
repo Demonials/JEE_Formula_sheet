@@ -105,3 +105,43 @@ button,input,select,textarea{-webkit-tap-highlight-color:transparent}button:focu
 @keyframes profileOverlayIn{from{opacity:0}to{opacity:1}}@keyframes profileCardIn{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:420px){.first-profile-card{border-radius:20px;padding:22px 18px}.first-profile-row{gap:8px}}
 @media(max-width:700px){.app-shell:has(.sidebar.open) .v2-mobile-dock,.app-shell:has(#mobileScrim.show) .v2-mobile-dock{display:none!important}}
+
+
+/* Theme cohesion: shared chrome and controls across every theme pack */
+body[data-theme="forest"]{--chrome-surface:#ffffff;--chrome-raised:#f7f9f4;--chrome-border:#e3e9df;--chrome-text:#263b30;--chrome-muted:#7f8d82;--chrome-hover:#edf5ee;--chrome-button:#ffffff}
+body[data-theme="paper"]{--chrome-surface:#fffaf0;--chrome-raised:#f7f0e4;--chrome-border:#e9ddca;--chrome-text:#4b3b2d;--chrome-muted:#8c7b68;--chrome-hover:#f1e5d3;--chrome-button:#fffaf0}
+body[data-theme="lavender"]{--chrome-surface:#fbf9ff;--chrome-raised:#f3effa;--chrome-border:#e5def2;--chrome-text:#39334f;--chrome-muted:#89819e;--chrome-hover:#eae4f7;--chrome-button:#fbf9ff}
+body[data-theme="midnight"]{--chrome-surface:#1b302c;--chrome-raised:#203a33;--chrome-border:#304940;--chrome-text:#e7eee8;--chrome-muted:#a3b6a9;--chrome-hover:#294a3d;--chrome-button:#203a33}
+body[data-theme="solar"]{--chrome-surface:#fffaf0;--chrome-raised:#fbf1df;--chrome-border:#ecdfc8;--chrome-text:#4d3825;--chrome-muted:#907b62;--chrome-hover:#f7e7c8;--chrome-button:#fffaf0}
+body[data-theme] .sidebar-bottom{background:var(--chrome-surface);color:var(--chrome-text);border-top:1px solid var(--chrome-border)}
+body[data-theme] .profile-mini{border-top-color:var(--chrome-border);color:var(--chrome-text)}
+body[data-theme] .profile-mini b{color:var(--chrome-text)}
+body[data-theme] .profile-mini small{color:var(--chrome-muted)}
+body[data-theme] .profile-mini .avatar{background:var(--chrome-hover);color:var(--theme-accent)}
+body[data-theme] .streak-card{background:var(--chrome-raised);border-color:var(--chrome-border);color:var(--chrome-text)}
+body[data-theme] .streak-card b{color:var(--chrome-text)}
+body[data-theme] .streak-card small{color:var(--chrome-muted)}
+body[data-theme] .global-search{background:var(--chrome-surface);border-color:var(--chrome-border);color:var(--chrome-muted)}
+body[data-theme] .global-search input{color:var(--chrome-text)}
+body[data-theme] .global-search input::placeholder{color:var(--chrome-muted)}
+body[data-theme] kbd{background:var(--chrome-raised);border-color:var(--chrome-border);color:var(--chrome-muted)}
+body[data-theme] .icon-btn,body[data-theme] .top-profile-btn{background:var(--chrome-surface);border:1px solid var(--chrome-border);color:var(--chrome-text)}
+body[data-theme] .icon-btn:hover,body[data-theme] .top-profile-btn:hover{background:var(--chrome-hover);border-color:var(--theme-accent)}
+body[data-theme] .top-profile-avatar{background:var(--chrome-hover);color:var(--theme-accent)}
+body[data-theme] .outline-btn{background:var(--chrome-button);border-color:var(--chrome-border);color:var(--chrome-text)}
+body[data-theme] .outline-btn:hover{background:var(--chrome-hover);border-color:var(--theme-accent)}
+body[data-theme] .v2-theme{background:var(--chrome-surface);border-color:var(--chrome-border);color:var(--chrome-text)}
+body[data-theme] .v2-theme b{color:var(--chrome-text)}
+body[data-theme] .v2-theme small{color:var(--chrome-muted)}
+body[data-theme] .v2-theme.selected{border-color:var(--theme-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--theme-accent) 18%,transparent)}
+body[data-theme] .v2-theme span:last-child{color:var(--theme-accent)}
+body[data-theme] .v2-sound.selected{background:var(--chrome-hover);border-color:var(--theme-accent)}
+body[data-theme] .v2-history{border-bottom-color:var(--chrome-border)}
+body[data-theme] .v2-history small,body[data-theme] .v2-empty{color:var(--chrome-muted)}
+body[data-theme] .v2-streak-message{background:var(--chrome-raised);border:1px solid var(--chrome-border)}
+body[data-theme] .v2-streak-message b{color:var(--chrome-text)}
+body[data-theme] .v2-streak-message p{color:var(--chrome-muted)}
+body[data-theme="midnight"] .sidebar-bottom{background:#172b29}
+body[data-theme="midnight"] .profile-mini{background:#172b29}
+body[data-theme="midnight"] .streak-icon{background:#f3e7b8;color:#8c6c20}
+body[data-theme="midnight"] .v2-theme.selected{background:#203a33}
