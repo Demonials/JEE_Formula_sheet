@@ -45,6 +45,27 @@ function renderDashboardV2(){
  const stats=$('#v2-mini-stats');if(stats){const sessions=read('sessions',[]),minutes=sessions.reduce((a,s)=>a+(s.minutes||0),0),xp=read('xp',0);stats.innerHTML='<div><b>'+sessions.length+'</b><span>Completed sessions</span></div><div><b>'+minutes+'</b><span>Focus minutes</span></div><div><b>'+xp+'</b><span>FORMION XP</span></div><div><b>'+streakCount()+'</b><span>Day streak</span></div>';}
  if(!read('randomCurrent',null))showRandom();else showRandom(read('randomCurrent'));
 }
+function rankLibraryCards(){
+ const host=$('#formulaResults');if(!host)return;
+ const pinned=read('priority',[]);
+ const cards=[...host.querySelectorAll('.formula-card')];
+ cards.forEach(card=>{
+  const save=card.querySelector('[data-save]');if(!save)return;
+  const id=String(save.dataset.save);
+  let pin=card.querySelector('[data-v2-pin]');
+  if(!pin){pin=document.createElement('button');pin.type='button';pin.className='v2-pin-formula';pin.dataset.v2Pin='1';pin.dataset.pin=id;const actions=card.querySelector('.formula-actions');if(actions)actions.appendChild(pin);}
+  pin.dataset.pin=id;pin.textContent=pinned.includes(id)?'★ Priority':'☆ Make priority';
+  pin.classList.toggle('is-pinned',pinned.includes(id));
+ });
+ const score=card=>{
+  const id=String(card.querySelector('[data-save]')?.dataset.save||'');
+  const text=card.innerText.toLowerCase();
+  const terms=['work energy','rotational','circular','newton','momentum','kinematics','electrostatic','current electricity','magnetic','induction','thermodynamics','equilibrium','chemical bonding','mole concept','trigonometry','quadratic','sequence','binomial','permutation','combination','limit','derivative','integral','vector','probability','matrix','determinant'];
+  return (pinned.includes(id)?1000:0)+terms.reduce((n,w)=>n+(text.includes(w)?3:0),0);
+ };
+ const sorted=cards.slice().sort((a,b)=>score(b)-score(a));
+ if(sorted.some((card,i)=>card!==cards[i]))host.append(...sorted);
+}
 function showRandom(f){
  f=f||randomFormula();if(!f)return;
  write('randomCurrent',f);
@@ -158,7 +179,7 @@ function applyTheme(t){document.body.dataset.theme=t;write('theme',t);renderThem
 function bind(){
  document.addEventListener('click',e=>{
   const p=e.target.closest('[data-page]');if(p&&p.dataset.page){const n=p.dataset.page;if(['focusstudio','profile','sound','themes'].includes(n)){e.preventDefault();page(n);}}
-  const pin=e.target.closest('[data-pin]');if(pin){const id=String(pin.dataset.pin),a=read('priority',[]);write('priority',a.includes(id)?a.filter(x=>x!==id):a.concat(id));renderDashboardV2();}
+  const pin=e.target.closest('[data-pin]');if(pin){const id=String(pin.dataset.pin),a=read('priority',[]);write('priority',a.includes(id)?a.filter(x=>x!==id):a.concat(id));renderDashboardV2();rankLibraryCards();}
   if(e.target.closest('[data-random-next]'))showRandom();
   const theme=e.target.closest('[data-theme-choice]');if(theme)applyTheme(theme.dataset.themeChoice);
   const sound=e.target.closest('[data-sound]');if(sound)playSound(sound.dataset.sound);
@@ -184,7 +205,7 @@ function init(){
  '<section class="page" id="page-themes"><div class="page-intro"><div class="eyebrow">MAKE IT YOUR SPACE</div><h1>Theme <span>studio.</span></h1><p>Choose a visual system for your study sessions. Theme packs are included locally; no subscription or payment is required.</p></div><div id="themeOptions" class="v2-themes"></div><button id="themeReset" class="outline-btn">Restore original FORMION theme</button></section>';
  $('#page-syllabus').insertAdjacentHTML('afterend',pages);
  document.body.dataset.theme=read('theme','forest');
- bind();renderDashboardV2();renderProfile();renderFocus();renderSound();renderThemes();
+ bind();renderDashboardV2();renderProfile();renderFocus();renderSound();renderThemes();const library=$('#formulaResults');if(library){const observer=new MutationObserver(rankLibraryCards);observer.observe(library,{childList:true});rankLibraryCards();}
  const last=read('lastSessionDate',''),diff=last?Math.floor((new Date(today()+'T12:00:00')-new Date(last+'T12:00:00'))/86400000):0;
  if(diff>1)notify('A missed day does not erase your progress. Start with one manageable task today.');
 }
