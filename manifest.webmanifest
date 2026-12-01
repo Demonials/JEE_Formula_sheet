@@ -1,0 +1,12 @@
+{
+  "id":"./",
+  "name":"FORMION — Your JEE Command Centre",
+  "short_name":"FORMION",
+  "description":"A local-first JEE revision and study workspace.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#f7f7f2",
+  "theme_color":"#176b52",
+  "icons":[{"src":"assets/formion-mark.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
