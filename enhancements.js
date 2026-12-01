@@ -82,6 +82,9 @@ function badges(){
 function renderProfile(){
  const p=profile();$('#profileName').value=p.name;$('#profileClass').value=p.className;$('#profileAim').value=p.aim;$('#profileTarget').value=p.target;$('#profileYear').value=p.examYear;
  const avatar=$('#profileAvatar');avatar.innerHTML=p.photo?'<img src="'+p.photo+'" alt="Profile photo">':'<span>'+(p.name.trim().charAt(0).toUpperCase()||'F')+'</span>';
+ const topAvatar=$('.top-profile-avatar');if(topAvatar){topAvatar.innerHTML=p.photo?'<img src="'+p.photo+'" alt="">':esc((p.name||'F').trim().charAt(0).toUpperCase());}
+ const topProfile=$('#topProfile');if(topProfile){topProfile.setAttribute('aria-label',p.name?'Open '+p.name+"'s profile":'Create your profile');topProfile.classList.toggle('profile-incomplete',!p.name);}
+
  const sessions=read('sessions',[]),minutes=sessions.reduce((a,s)=>a+(s.minutes||0),0),xp=read('xp',0),days=streakCount();
  $('#profileStats').innerHTML='<div><b>'+sessions.length+'</b><span>Sessions</span></div><div><b>'+minutes+'</b><span>Focus minutes</span></div><div><b>'+days+'</b><span>Current streak</span></div><div><b>'+xp+'</b><span>XP earned</span></div>';
  const rank=xp>=2500?'ELITE BUILDER':xp>=1200?'RANK CHASER':xp>=500?'RISING SCHOLAR':xp>=100?'ACTIVE LEARNER':'JEE ASPIRANT';
@@ -107,8 +110,9 @@ function renderProfile(){
  if(msg){msg.innerHTML=diff>1?'<b>Your streak paused. Your goal didn’t.</b><p>JEE is a large field—roughly 15 lakh aspirants may be preparing in a given Main cycle. You do not need to panic or punish yourself. Choose one useful task and restart today.</p>':'<b>Keep building, one session at a time.</b><p>Consistency is returning to your work, even after an imperfect day.</p>';}
 }
 function saveProfile(){
- const p={...profile(),name:$('#profileName').value.trim(),className:$('#profileClass').value,aim:$('#profileAim').value,target:$('#profileTarget').value,examYear:$('#profileYear').value};
- write('profile',p);notify('Profile saved on this device.');renderProfile();
+ const name=$('#profileName').value.trim();if(!name){notify('Add your name to complete your profile.');$('#profileName').focus();return false;}
+ const p={...profile(),name,className:$('#profileClass').value,aim:$('#profileAim').value,target:$('#profileTarget').value,examYear:$('#profileYear').value};
+ write('profile',p);write('profileCreated',true);notify('Profile saved on this device.');renderProfile();return true;
 }
 function photoUpload(file){
  if(!file)return;if(!file.type.startsWith('image/')){notify('Choose an image file.');return;}
@@ -202,6 +206,13 @@ function bind(){
  $('#soundStop').addEventListener('click',stopSound);
  $('#profileExport').addEventListener('click',()=>{const data={profile:profile(),sessions:read('sessions',[]),xp:read('xp',0),priority:read('priority',[])};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='formion-progress-backup.json';a.click();URL.revokeObjectURL(url);});
 }
+function showFirstRun(){
+ if(read('profileCreated',false)||profile().name)return;
+ const overlay=document.createElement('div');overlay.className='first-profile-overlay';overlay.id='firstProfileOverlay';
+ overlay.innerHTML='<section class="first-profile-card" role="dialog" aria-modal="true" aria-labelledby="firstProfileTitle"><div class="first-profile-mark">F<span>+</span></div><span class="eyebrow">WELCOME TO YOUR STUDY SYSTEM</span><h2 id="firstProfileTitle">Every serious journey starts with an identity.</h2><p>Create your FORMION profile to track focus sessions, build streaks and unlock study badges. You can edit these details later.</p><form id="firstProfileForm"><label>Your name<input id="firstName" maxlength="50" placeholder="Enter your name" autocomplete="name" required></label><div class="first-profile-row"><label>Current class<select id="firstClass"><option>11th</option><option>12th</option><option>Dropper</option></select></label><label>Exam year<select id="firstYear"><option>2027</option><option>2028</option><option>2029</option><option>Other</option></select></label></div><label>Your goal<select id="firstAim"><option>JEE Main + Advanced</option><option>JEE Advanced</option><option>JEE Main</option><option>Board examinations</option><option>Other</option></select></label><button class="primary-btn full-btn" type="submit">Create my profile <span>↗</span></button></form><small>Your profile stays on this device. No account or password needed.</small></section>';
+ document.body.appendChild(overlay);overlay.querySelector('#firstName').focus();
+ overlay.querySelector('#firstProfileForm').addEventListener('submit',e=>{e.preventDefault();const name=overlay.querySelector('#firstName').value.trim();if(!name)return;const p={...profile(),name,className:overlay.querySelector('#firstClass').value,examYear:overlay.querySelector('#firstYear').value,aim:overlay.querySelector('#firstAim').value};write('profile',p);write('profileCreated',true);overlay.remove();renderProfile();renderDashboardV2();notify('Your FORMION profile is ready. Let’s build your streak.');});
+}
 function init(){
  injectDashboard();
  const nav=$('#nav');nav.insertAdjacentHTML('beforeend','<div class="nav-label v2-nav-label">PERSONAL SYSTEM</div><button class="nav-item" data-page="focusstudio"><span>◷</span>Focus studio</button><button class="nav-item" data-page="profile"><span>◎</span>My profile</button><button class="nav-item" data-page="sound"><span>♫</span>Sound library</button><button class="nav-item" data-page="themes"><span>◈</span>Theme studio</button>');
@@ -212,7 +223,7 @@ function init(){
  '<section class="page" id="page-themes"><div class="page-intro"><div class="eyebrow">MAKE IT YOUR SPACE</div><h1>Theme <span>studio.</span></h1><p>Choose a visual system for your study sessions. Theme packs are included locally; no subscription or payment is required.</p></div><div id="themeOptions" class="v2-themes"></div><button id="themeReset" class="outline-btn">Restore original FORMION theme</button></section>';
  $('#page-syllabus').insertAdjacentHTML('afterend',pages);
  document.body.dataset.theme=read('theme','forest');document.documentElement.dataset.theme=read('theme','forest');
- bind();renderDashboardV2();renderProfile();renderFocus();renderSound();renderThemes();const library=$('#formulaResults');if(library){const observer=new MutationObserver(rankLibraryCards);observer.observe(library,{childList:true});rankLibraryCards();}
+ bind();renderDashboardV2();renderProfile();renderFocus();renderSound();renderThemes();showFirstRun();const library=$('#formulaResults');if(library){const observer=new MutationObserver(rankLibraryCards);observer.observe(library,{childList:true});rankLibraryCards();}
  const last=read('lastSessionDate',''),diff=last?Math.floor((new Date(today()+'T12:00:00')-new Date(last+'T12:00:00'))/86400000):0;
  if(diff>1)notify('A missed day does not erase your progress. Start with one manageable task today.');
 }
