@@ -132,3 +132,6 @@
 /* Small-screen spacing and touch feedback */
 @media(max-width:700px){.page-wrap{padding-bottom:calc(94px + env(safe-area-inset-bottom))}.filter-bar select,.filter-bar button,.flash-controls button,.timer-controls button{min-height:44px}.subject-card:hover{transform:none}.subject-card:active,.primary-btn:active,.outline-btn:active{transform:scale(.985)}}
 button,input,select,textarea{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){outline:none}
+
+.avatar,.top-avatar,.profile-mini .avatar,.v2-profile-avatar,.v2-journey-avatar{overflow:hidden}
+.avatar img,.profile-mini .avatar img,.top-avatar img,.v2-profile-avatar img,.v2-journey-avatar img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;border-radius:inherit}
