@@ -183,6 +183,7 @@ function renderThemes(){
 function applyTheme(t){document.body.dataset.theme=t;document.documentElement.dataset.theme=t;write('theme',t);renderThemes();}
 function bind(){
  document.addEventListener('click',e=>{
+  const dockPage=e.target.closest('.v2-mobile-dock [data-page]');if(dockPage)$('.v2-mobile-dock button').forEach(x=>x.classList.toggle('is-current',x===dockPage));
   const p=e.target.closest('[data-page]');if(p&&p.dataset.page){const n=p.dataset.page;if(['focusstudio','profile','sound','themes'].includes(n)){e.preventDefault();page(n);}}
   const pin=e.target.closest('[data-pin]');if(pin){const id=String(pin.dataset.pin),a=read('priority',[]);write('priority',a.includes(id)?a.filter(x=>x!==id):a.concat(id));renderDashboardV2();rankLibraryCards();}
   if(e.target.closest('[data-random-next]'))showRandom();
