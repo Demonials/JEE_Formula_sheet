@@ -46,3 +46,16 @@ Bookmarks, revision state, planner entries, notes, daily checklist and focus set
 - `app.js` — navigation, formula filters, study tools and local persistence
 - `data.js` — bundled formula/chapter database
 - `data.json` — matching JSON data source
+
+
+## FORMION 2.0 additions
+
+The local-first upgrade adds a dedicated Focus Studio with configurable, repeatable focus/break rounds, completed-session history, profile setup, activity streaks, XP and badges, formula prioritisation and random recall prompts, browser-generated focus soundscapes, motivational music search links, and selectable visual themes.
+
+### Storage and APK notes
+
+- These additions use browser local storage and remain compatible with a WebView-based APK wrapper.
+- Profile details, photo, focus history, XP, pinned formulas and theme choice stay on the current device. This version does not include accounts or cloud synchronisation.
+- The soundscapes are generated in the browser with Web Audio. They are optional listening choices, not medical or scientifically guaranteed concentration treatments.
+- The motivational playlist links open YouTube Music search results; FORMION does not host copyrighted songs.
+- A WebView cannot block other Android apps, system notifications, or replace the Android launcher. Those capabilities are intentionally outside this web-only build.
