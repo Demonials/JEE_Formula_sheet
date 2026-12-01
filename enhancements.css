@@ -145,3 +145,18 @@ body[data-theme="midnight"] .sidebar-bottom{background:#172b29}
 body[data-theme="midnight"] .profile-mini{background:#172b29}
 body[data-theme="midnight"] .streak-icon{background:#f3e7b8;color:#8c6c20}
 body[data-theme="midnight"] .v2-theme.selected{background:#203a33}
+
+/* About, developer and documentation surface */
+.about-brand-card{display:flex;align-items:center;gap:24px;padding:26px;margin:20px 0;border:1px solid var(--chrome-border,#e3e9df);border-radius:20px;background:var(--chrome-surface,#fff);color:var(--chrome-text,#263b30)}
+.about-brand-card>img{width:112px;height:112px;flex:0 0 112px;object-fit:contain;padding:12px;border-radius:22px;background:var(--chrome-raised,#f7f9f4)}
+.about-brand-card h2{font:800 clamp(20px,3vw,28px) Manrope;margin:8px 0;color:var(--chrome-text,#263b30)}
+.about-brand-card p,.about-card p{font-size:12px;line-height:1.75;color:var(--chrome-muted,#7f8d82);margin:0}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.about-card{padding:22px;background:var(--chrome-surface,#fff);border-color:var(--chrome-border,#e3e9df);color:var(--chrome-text,#263b30)}
+.about-card h3{font:800 16px Manrope;margin:9px 0;color:var(--chrome-text,#263b30)}
+.about-card a{display:inline-flex;margin-top:15px;color:var(--theme-accent,#176b52);font-size:11px;font-weight:800}
+.about-footnote{margin-top:18px;padding:14px 16px;border-left:3px solid var(--theme-accent,#176b52);background:var(--chrome-raised,#f7f9f4);color:var(--chrome-muted,#7f8d82);font-size:10px;line-height:1.7}
+body[data-theme="midnight"] .about-brand-card,body[data-theme="midnight"] .about-card{background:#1b302c;border-color:#304940;color:#e7eee8}
+body[data-theme="midnight"] .about-brand-card h2,body[data-theme="midnight"] .about-card h3{color:#e7eee8}
+body[data-theme="midnight"] .about-footnote{background:#203a33;color:#a3b6a9}
+@media(max-width:650px){.about-brand-card{align-items:flex-start;gap:15px;padding:17px}.about-brand-card>img{width:76px;height:76px;flex-basis:76px}.about-grid{grid-template-columns:1fr}.footer-right a,.footer-right button{display:inline-block;margin:7px 10px 0 0}}
