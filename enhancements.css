@@ -160,3 +160,19 @@ body[data-theme="midnight"] .about-brand-card,body[data-theme="midnight"] .about
 body[data-theme="midnight"] .about-brand-card h2,body[data-theme="midnight"] .about-card h3{color:#e7eee8}
 body[data-theme="midnight"] .about-footnote{background:#203a33;color:#a3b6a9}
 @media(max-width:650px){.about-brand-card{align-items:flex-start;gap:15px;padding:17px}.about-brand-card>img{width:76px;height:76px;flex-basis:76px}.about-grid{grid-template-columns:1fr}.footer-right a,.footer-right button{display:inline-block;margin:7px 10px 0 0}}
+
+/* Email/password account and cloud-sync panel */
+.cloud-account-card{border:1px solid var(--line,#e7e9e3);gap:14px}
+.cloud-intro,.cloud-footnote{color:var(--muted,#74796f);font-size:.88rem;line-height:1.6}
+.cloud-auth-form{display:grid;gap:12px}
+.cloud-auth-form label{display:grid;gap:6px;font-size:.86rem;font-weight:600}
+.cloud-auth-form input{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--line,#e7e9e3);border-radius:12px;background:var(--surface,#fff);color:inherit;font:inherit}
+.cloud-auth-actions{display:flex;flex-wrap:wrap;gap:9px}
+.cloud-auth-actions>*{flex:1;min-width:120px}
+.cloud-text-btn{justify-self:start;border:0;background:transparent;color:var(--accent,#39785b);padding:5px 0;font:inherit;font-size:.85rem;cursor:pointer}
+.cloud-status{padding:10px 12px;border-radius:10px;background:var(--soft,#f3f5ef);font-size:.84rem;line-height:1.45}
+.cloud-status.online{color:#246b48;background:#eaf5ed}
+.cloud-status.pending{color:#765b1e;background:#fbf4df}
+.cloud-status.error{color:#9b3434;background:#fbecec}
+.cloud-signout{margin-top:12px;width:100%}
+.cloud-footnote{display:block;font-size:.76rem}
