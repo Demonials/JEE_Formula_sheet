@@ -219,3 +219,46 @@ body[data-theme="midnight"] .about-footnote{background:#203a33;color:#a3b6a9}
  .page{animation-duration:.22s}
  .nav-item,.v2-mobile-dock button,.primary-btn,.outline-btn{transition-duration:.14s}
 }
+
+
+/* FINAL NAVBAR REPAIR — compact labels, single-line items, reliable mobile drawer. */
+.sidebar{min-width:0}
+.sidebar nav{min-width:0}
+.sidebar .nav-item{
+ display:flex;
+ flex-flow:row nowrap;
+ align-items:center;
+ white-space:nowrap;
+ min-width:0;
+}
+.sidebar .nav-item>span{flex:0 0 20px}
+.sidebar .nav-item em{flex:0 0 auto;white-space:nowrap}
+.sidebar .nav-label{white-space:nowrap}
+@media(max-width:900px){
+ .sidebar{width:min(300px,86vw);max-width:calc(100vw - 48px)}
+ .sidebar nav{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+ .sidebar .nav-item{width:100%;min-height:42px;padding:10px 12px;line-height:1.15;gap:10px;font-size:12px;overflow:hidden}
+ .sidebar .nav-item:not(:has(em)){text-overflow:ellipsis}
+ .sidebar .nav-item em{margin-left:auto}
+ .sidebar .brand{flex:0 0 auto;padding-bottom:18px}
+ .sidebar .nav-label{flex:0 0 auto;padding:10px 12px 8px}
+ .sidebar-bottom{flex:0 0 auto}
+ #mobileScrim.show{z-index:90}
+ .sidebar{z-index:100}
+ .topbar{display:flex;flex-wrap:nowrap;min-width:0}
+ .breadcrumb{min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden}
+ .breadcrumb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .top-actions{flex:0 0 auto;white-space:nowrap}
+}
+@media(max-width:650px){
+ .sidebar{width:min(286px,86vw);max-width:calc(100vw - 44px);padding:15px 13px 10px}
+ .sidebar .nav-item{min-height:40px;padding:9px 10px;font-size:11px}
+ .sidebar .nav-item>span{font-size:17px}
+ .v2-mobile-dock{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+ .v2-mobile-dock button{min-width:0;white-space:nowrap;overflow:hidden}
+ .v2-mobile-dock button small{font-size:8px;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .topbar{gap:7px;padding-left:10px;padding-right:10px}
+ .breadcrumb{gap:5px;font-size:9px}
+ .top-actions{gap:5px}
+ .top-actions .icon-btn,.top-profile-btn{flex:0 0 auto}
+}
