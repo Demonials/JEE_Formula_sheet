@@ -42,7 +42,14 @@
   function status(message, kind) {
     const el = document.getElementById('cloudStatus');
     if (!el) return;
-    el.textContent = message;
+    const textNode = el.querySelector('.cloud-status-text');
+    if (textNode) textNode.textContent = message;
+    else {
+      const dot = el.querySelector('.cloud-status-dot');
+      el.textContent = '';
+      if (dot) el.appendChild(dot);
+      el.appendChild(document.createTextNode(message));
+    }
     el.className = 'cloud-status ' + (kind || '');
   }
   function showAccount(user) {
