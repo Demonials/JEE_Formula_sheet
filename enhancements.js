@@ -28,7 +28,7 @@ let focus = {active:false,paused:false,mode:'focus',duration:40,remaining:2400,e
 let audio = {ctx:null,nodes:[],gain:null,kind:'',playing:false};
 const defaultProfile = {name:'',className:'12th',aim:'JEE Advanced',target:'IIT',examYear:'2027',photo:''};
 const profile = () => ({...defaultProfile,...read('profile',{})});
-function page(name){const p=$('#page-'+name);if(!p)return;$$('.page').forEach(x=>x.classList.toggle('active',x===p));$('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('.v2-mobile-dock button').forEach(x=>x.classList.toggle('is-current',x.dataset.page===name));const titles={focusstudio:'Focus studio',profile:'Your profile',sound:'Sound library',themes:'Theme studio',about:'About & credits'};$('#currentSection').textContent=titles[name]||name;$('#sidebar').classList.remove('open');$('#mobileScrim').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(name==='focusstudio')renderFocus();if(name==='profile')renderProfile();if(name==='sound')renderSound();if(name==='themes')renderThemes();}
+function page(name){const p=$('#page-'+name);if(!p)return;$$('.page').forEach(x=>x.classList.toggle('active',x===p));$$('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$$('.v2-mobile-dock button').forEach(x=>x.classList.toggle('is-current',x.dataset.page===name));const titles={focusstudio:'Focus studio',profile:'Your profile',sound:'Sound library',themes:'Theme studio',about:'About & credits'};$('#currentSection').textContent=titles[name]||name;$('#sidebar').classList.remove('open');$('#mobileScrim').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(name==='focusstudio')renderFocus();if(name==='profile')renderProfile();if(name==='sound')renderSound();if(name==='themes')renderThemes();}
 function injectDashboard(){
  const dashboard=$('#page-dashboard'); if(!dashboard||$('#v2-dashboard'))return;
  const section=document.createElement('section');section.id='v2-dashboard';section.className='v2-dash';
@@ -202,7 +202,7 @@ function renderThemes(){
 function applyTheme(t){document.body.dataset.theme=t;document.documentElement.dataset.theme=t;write('theme',t);renderThemes();}
 function bind(){
  document.addEventListener('click',e=>{
-  const dockPage=e.target.closest('.v2-mobile-dock [data-page]');if(dockPage){$('.v2-mobile-dock button').forEach(x=>x.classList.toggle('is-current',x===dockPage));const n=dockPage.dataset.page;if(['dashboard','formulas','flashcards','revision','planner','focus','notes','syllabus'].includes(n)){e.preventDefault();const target=document.querySelector('#nav [data-page="'+n+'"]');if(target)target.click();return;}}
+  const dockPage=e.target.closest('.v2-mobile-dock [data-page]');if(dockPage){$$('.v2-mobile-dock button').forEach(x=>x.classList.toggle('is-current',x===dockPage));const n=dockPage.dataset.page;if(['dashboard','formulas','flashcards','revision','planner','focus','notes','syllabus'].includes(n)){e.preventDefault();const target=document.querySelector('#nav [data-page="'+n+'"]');if(target)target.click();return;}}
   const p=e.target.closest('[data-page]');if(p&&p.dataset.page){const n=p.dataset.page;if(['focusstudio','profile','sound','themes','about'].includes(n)){e.preventDefault();page(n);}}
   const pin=e.target.closest('[data-pin]');if(pin){const id=String(pin.dataset.pin),a=read('priority',[]);write('priority',a.includes(id)?a.filter(x=>x!==id):a.concat(id));renderDashboardV2();rankLibraryCards();}
   if(e.target.closest('[data-random-next]'))showRandom();
