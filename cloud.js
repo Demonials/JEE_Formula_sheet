@@ -182,13 +182,7 @@
       '</form><div id="cloudAccount" class="cloud-signed-account" hidden><span class="cloud-account-check">✓</span><div><small>YOU ARE SIGNED IN AS</small><b id="cloudSignedEmail"></b></div><button class="outline-btn cloud-signout" type="button" id="cloudSignOut">Sign out ↗</button></div></div>' +
       '<div class="cloud-bottom"><span class="cloud-shield">◆</span><small>Your password is secured by Firebase Authentication. FORMION never stores your password.</small><span class="cloud-version">FORMION / SYNC ENGINE</span></div>';
     host.insertBefore(card, host.firstChild);
-    const gate = document.createElement('div');
-    gate.id = 'cloudFirstGate'; gate.className = 'cloud-first-gate';
-    gate.innerHTML = '<div class="cloud-gate-panel"><span class="cloud-gate-mark">F</span><span class="cloud-gate-kicker">WELCOME TO FORMION</span><h2>Your study journey<br><em>starts here.</em></h2><p>Sign in or create an account to keep your progress synced across devices. You can also continue as a guest; guest data stays on this device only.</p><button type="button" class="cloud-gate-primary" id="cloudGateLogin">Sign in / create account <b>↗</b></button><button type="button" class="cloud-gate-guest" id="cloudGateGuest">Continue as guest</button><small>You can create an account anytime from your Profile.</small></div>';
-    document.body.appendChild(gate);
-    document.getElementById('cloudGateLogin').addEventListener('click', function () { showGate(false); document.querySelectorAll('[data-page="profile"]').forEach(function (el) { el.click(); }); });
-    document.getElementById('cloudGateGuest').addEventListener('click', enterGuest);
-    document.getElementById('cloudGuest').addEventListener('click', enterGuest);
+    // No startup login gate: the app opens directly, and account access stays in Profile.\n    document.getElementById('cloudGuest').addEventListener('click', enterGuest);
     const form = document.getElementById('cloudAuthForm');
     form.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -218,15 +212,14 @@
       if (remoteRef) { remoteRef.off(); remoteRef = null; }
       if (guest) {
         Object.keys(localSnapshot()).forEach(function (key) { localStorage.removeItem(key); });
-        localStorage.removeItem(KEY_GUEST); currentUser = null; showAccount(null); showGate(true);
-        status('Guest data cleared. Sign in or continue as a new guest.', ''); return;
+        localStorage.removeItem(KEY_GUEST); currentUser = null; showAccount(null);
+        status('Guest data cleared. Sign in or continue as a new guest from Profile.', ''); return;
       }
-      auth.signOut().then(function () { currentUser = null; showAccount(null); showGate(true); status('Signed out. Your cloud account data is safe.', ''); });
+      auth.signOut().then(function () { currentUser = null; showAccount(null); status('Signed out. Your cloud account data is safe.', ''); });
     });
   }
-  function showGate(show) { const gate = document.getElementById('cloudFirstGate'); if (gate) gate.classList.toggle('is-hidden', !show); }
-  function updateGate(active) { showGate(!active && localStorage.getItem(KEY_GUEST) !== '1'); }
-  function enterGuest() { localStorage.setItem(KEY_GUEST, '1'); localStorage.setItem(KEY_SEEN, '1'); showAccount(null); showGate(false); }
+  function updateGate() { /* Startup gate intentionally disabled. */ }
+  function enterGuest() { localStorage.setItem(KEY_GUEST, '1'); localStorage.setItem(KEY_SEEN, '1'); showAccount(null); }
   function init() {
     mount();
     if (!window.firebase || !window.FORMION_FIREBASE_CONFIG ||
@@ -248,7 +241,7 @@
           currentUser = null;
           if (remoteRef) { remoteRef.off(); remoteRef = null; }
           showAccount(null);
-          showGate(localStorage.getItem(KEY_GUEST) !== '1' && localStorage.getItem(KEY_SEEN) !== '1');
+          // Signed-out users can open account access from Profile whenever they choose.
         }
       });
       const originalSet = Storage.prototype.setItem;
