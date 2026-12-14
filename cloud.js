@@ -135,16 +135,19 @@
     card.className = 'widget-card cloud-account-card';
     card.id = 'cloudAccountCard';
     card.innerHTML =
-      '<div class="widget-head"><div><span class="eyebrow">FORMION ACCOUNT</span><h3>Cloud sync</h3></div><span class="soft-icon">↗</span></div>' +
-      '<p class="cloud-intro">Use one email and password on your website and Android app. Your study workspace remains available offline; changes sync when you reconnect.</p>' +
-      '<div id="cloudStatus" class="cloud-status">Checking account setup…</div>' +
+      '<div class="cloud-ambient" aria-hidden="true"><i></i><i></i><i></i><span></span></div>' +
+      '<div class="cloud-topline"><span class="cloud-kicker"><i></i> FORMION IDENTITY</span><span class="cloud-lock">⌑ <b>PRIVATE BY DESIGN</b></span></div>' +
+      '<div class="cloud-hero"><div class="cloud-emblem"><span class="cloud-emblem-core">F</span><i></i><i></i></div><div class="cloud-heading"><span class="cloud-overline">YOUR WORKSPACE, EVERYWHERE</span><h3>One account.<br><em>Your entire journey.</em></h3><p class="cloud-intro">Pick up exactly where you left off. Your progress stays on this device offline and quietly syncs across your website and Android app when you reconnect.</p></div></div>' +
+      '<div class="cloud-benefits"><span><b>01</b> Live sync</span><span><b>02</b> Offline first</span><span><b>03</b> Private account</span></div>' +
+      '<div class="cloud-auth-shell"><div class="cloud-auth-heading"><span>ACCOUNT ACCESS</span><small>EMAIL & PASSWORD</small></div>' +
+      '<div id="cloudStatus" class="cloud-status"><span class="cloud-status-dot"></span><span>Checking account setup…</span></div>' +
       '<form id="cloudAuthForm" class="cloud-auth-form">' +
       '<label>Email address<input id="cloudEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>' +
-      '<label>Password<input id="cloudPassword" type="password" autocomplete="current-password" required minlength="6" maxlength="128" placeholder="At least 6 characters"></label>' +
-      '<div class="cloud-auth-actions"><button class="primary-btn" type="submit" id="cloudSignIn">Sign in</button><button class="outline-btn" type="button" id="cloudSignUp">Create account</button></div>' +
+      '<label>Password<input id="cloudPassword" type="password" autocomplete="current-password" required minlength="6" maxlength="128" placeholder="Enter your password"></label>' +
+      '<div class="cloud-auth-actions"><button class="primary-btn cloud-submit" type="submit" id="cloudSignIn"><span>Sign in to FORMION</span><b>↗</b></button><button class="outline-btn cloud-create" type="button" id="cloudSignUp">Create a new account <b>＋</b></button></div>' +
       '<button class="cloud-text-btn" type="button" id="cloudReset">Forgot password?</button>' +
-      '</form><div id="cloudAccount" hidden><b id="cloudSignedEmail"></b><button class="outline-btn cloud-signout" type="button" id="cloudSignOut">Sign out</button></div>' +
-      '<small class="cloud-footnote">Your password is handled by Firebase Authentication and is never stored in FORMION or the Realtime Database.</small>';
+      '</form><div id="cloudAccount" class="cloud-signed-account" hidden><span class="cloud-account-check">✓</span><div><small>YOU ARE SIGNED IN AS</small><b id="cloudSignedEmail"></b></div><button class="outline-btn cloud-signout" type="button" id="cloudSignOut">Sign out ↗</button></div></div>' +
+      '<div class="cloud-bottom"><span class="cloud-shield">◆</span><small>Your password is secured by Firebase Authentication. FORMION never stores your password.</small><span class="cloud-version">FORMION / SYNC ENGINE</span></div>';
     host.insertBefore(card, host.firstChild);
     const form = document.getElementById('cloudAuthForm');
     form.addEventListener('submit', function (event) {
