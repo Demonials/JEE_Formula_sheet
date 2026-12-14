@@ -262,3 +262,6 @@ body[data-theme="midnight"] .about-footnote{background:#203a33;color:#a3b6a9}
  .top-actions{gap:5px}
  .top-actions .icon-btn,.top-profile-btn{flex:0 0 auto}
 }
+
+/* Five equal mobile destinations: keep Community on the same row. */
+@media(max-width:650px){.v2-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))}.v2-mobile-dock button{min-width:0;padding-left:2px;padding-right:2px}.v2-mobile-dock button small{font-size:8px}}
