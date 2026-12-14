@@ -198,3 +198,24 @@ body[data-theme="midnight"] .about-footnote{background:#203a33;color:#a3b6a9}
 
 /* Signed-in account state: hidden must win over grid/flex display declarations. */
 .cloud-auth-form[hidden],.cloud-signed-account[hidden]{display:none!important}
+
+
+/* Mobile refinement: compact navigation, stable tap targets, and less layout movement. */
+@media(max-width:700px){
+ .sidebar{padding:16px 12px 12px;overflow-y:auto;overscroll-behavior:contain}
+ .sidebar .brand{padding-bottom:18px}
+ .sidebar nav{gap:2px}
+ .sidebar .nav-item{min-height:38px;padding:8px 10px;gap:9px;font-size:12px;white-space:nowrap}
+ .sidebar .nav-item>span{font-size:16px;width:18px;flex:0 0 18px}
+ .sidebar .nav-item em{font-size:9px}
+ .sidebar .nav-label{padding:8px 10px}
+ .v2-mobile-dock{min-height:54px;padding:4px;gap:2px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .v2-mobile-dock button{min-height:44px;padding:3px 1px;gap:1px;white-space:nowrap}
+ .v2-mobile-dock button span{font-size:17px;line-height:1.1}
+ .v2-mobile-dock button small{font-size:8px;line-height:1.2}
+ .page-wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .page{animation-duration:.22s}
+ .nav-item,.v2-mobile-dock button,.primary-btn,.outline-btn{transition-duration:.14s}
+}
