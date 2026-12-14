@@ -3,7 +3,7 @@
 window.FORMION_FIREBASE_CONFIG = {
   apiKey: "AIzaSyAU3rRZLueuX_THflJRk0Y9iarVdRr4BZY",
   authDomain: "formion-fb2ce.firebaseapp.com",
-  databaseURL: "PASTE_REALTIME_DATABASE_URL",
+  databaseURL: "https://formion-fb2ce-default-rtdb.firebaseio.com",
   projectId: "formion-fb2ce",
   storageBucket: "formion-fb2ce.firebasestorage.app",
   messagingSenderId: "1091778595461",
