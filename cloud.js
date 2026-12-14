@@ -38,7 +38,7 @@
   }
   function localProfile() {
     try {
-      return JSON.parse(localStorage.getItem('formion:v2:profile') || '{}');
+      return JSON.parse(localStorage.getItem('formion:v2:profile') || localStorage.getItem('formion:profile') || '{}');
     } catch (_) { return {}; }
   }
   function status(message, kind) {
@@ -131,6 +131,10 @@
       const cloud = snapshot.val();
       if (cloud && cloud.appData && uidKey !== user.uid) {
         restoreSnapshot(cloud.appData);
+      } else if (cloud && cloud.appData && uidKey === user.uid) {
+        // Same account: merge this device's existing keys so a version upgrade cannot erase local profile photos or progress.
+        const merged = Object.assign({}, cloud.appData, localSnapshot());
+        restoreSnapshot(merged);
       } else if ((!cloud || !cloud.appData) && uidKey && uidKey !== user.uid) {
         // Never copy a previously signed-in account's local data into a different account.
         restoreSnapshot({});
