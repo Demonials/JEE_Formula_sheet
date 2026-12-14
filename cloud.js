@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   const KEY_UID = 'formion:cloud:lastUid';
+  const KEY_GUEST = 'formion:cloud:guestMode';
+  const KEY_SEEN = 'formion:cloud:launchSeen';
   const PREFIXES = ['formion:', 'formion:v2:'];
   let auth = null, db = null, currentUser = null, syncTimer = null;
   let applyingRemote = false, lastLocalWriteAt = 0, remoteRef = null;
@@ -54,14 +56,21 @@
   }
   function showAccount(user) {
     const signed = !!user;
+    const guest = !signed && localStorage.getItem(KEY_GUEST) === '1';
     const form = document.getElementById('cloudAuthForm');
     const account = document.getElementById('cloudAccount');
-    if (form) form.hidden = signed;
-    if (account) account.hidden = !signed;
+    if (form) form.hidden = signed || guest;
+    if (account) account.hidden = !(signed || guest);
+    const accountLabel = account && account.querySelector('small');
+    const signout = document.getElementById('cloudSignOut');
+    if (accountLabel) accountLabel.textContent = guest ? 'USING FORMION AS A GUEST' : 'YOU ARE SIGNED IN AS';
+    if (signout) signout.textContent = guest ? 'Log out · clear guest data' : 'Log out ↗';
     const email = document.getElementById('cloudSignedEmail');
-    if (email && user) email.textContent = user.email || 'Signed in';
+    if (email) email.textContent = guest ? 'This device only · not backed up' : (user ? (user.email || 'Signed in') : '');
     if (signed) status('Connected · syncing your study data', 'online');
-    else status('Offline-ready · sign in when you have internet', '');
+    else if (guest) status('Guest mode · progress is saved only on this device', 'pending');
+    else status('Sign in to sync, or continue as a guest', '');
+    updateGate(signed || guest);
   }
   function syncNow() {
     if (!currentUser || !db || !navigator.onLine || applyingRemote) return Promise.resolve();
@@ -152,10 +161,17 @@
       '<label>Email address<input id="cloudEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>' +
       '<label>Password<input id="cloudPassword" type="password" autocomplete="current-password" required minlength="6" maxlength="128" placeholder="Enter your password"></label>' +
       '<div class="cloud-auth-actions"><button class="primary-btn cloud-submit" type="submit" id="cloudSignIn"><span>Sign in to FORMION</span><b>↗</b></button><button class="outline-btn cloud-create" type="button" id="cloudSignUp">Create a new account <b>＋</b></button></div>' +
-      '<button class="cloud-text-btn" type="button" id="cloudReset">Forgot password?</button>' +
+      '<button class="cloud-text-btn" type="button" id="cloudReset">Forgot password?</button><button class="cloud-guest-btn" type="button" id="cloudGuest">Continue as guest — save only on this device</button>' +
       '</form><div id="cloudAccount" class="cloud-signed-account" hidden><span class="cloud-account-check">✓</span><div><small>YOU ARE SIGNED IN AS</small><b id="cloudSignedEmail"></b></div><button class="outline-btn cloud-signout" type="button" id="cloudSignOut">Sign out ↗</button></div></div>' +
       '<div class="cloud-bottom"><span class="cloud-shield">◆</span><small>Your password is secured by Firebase Authentication. FORMION never stores your password.</small><span class="cloud-version">FORMION / SYNC ENGINE</span></div>';
     host.insertBefore(card, host.firstChild);
+    const gate = document.createElement('div');
+    gate.id = 'cloudFirstGate'; gate.className = 'cloud-first-gate';
+    gate.innerHTML = '<div class="cloud-gate-panel"><span class="cloud-gate-mark">F</span><span class="cloud-gate-kicker">WELCOME TO FORMION</span><h2>Your study journey<br><em>starts here.</em></h2><p>Sign in or create an account to keep your progress synced across devices. You can also continue as a guest; guest data stays on this device only.</p><button type="button" class="cloud-gate-primary" id="cloudGateLogin">Sign in / create account <b>↗</b></button><button type="button" class="cloud-gate-guest" id="cloudGateGuest">Continue as guest</button><small>You can create an account anytime from your Profile.</small></div>';
+    document.body.appendChild(gate);
+    document.getElementById('cloudGateLogin').addEventListener('click', function () { showGate(false); document.querySelectorAll('[data-page="profile"]').forEach(function (el) { el.click(); }); });
+    document.getElementById('cloudGateGuest').addEventListener('click', enterGuest);
+    document.getElementById('cloudGuest').addEventListener('click', enterGuest);
     const form = document.getElementById('cloudAuthForm');
     form.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -179,10 +195,21 @@
       }).catch(function (err) { status(errorText(err), 'error'); });
     });
     document.getElementById('cloudSignOut').addEventListener('click', function () {
+      const guest = localStorage.getItem(KEY_GUEST) === '1';
+      const warning = guest ? 'Log out of guest mode? Your notes, plans, profile and study progress saved only on this device will be permanently cleared. This data has not been synced to an account. Continue?' : 'Log out of your account on this device? Your synced cloud data will remain in your account. Continue?';
+      if (!window.confirm(warning)) return;
       if (remoteRef) { remoteRef.off(); remoteRef = null; }
-      auth.signOut().then(function () { currentUser = null; showAccount(null); status('Signed out. Your local copy remains on this device.', ''); });
+      if (guest) {
+        Object.keys(localSnapshot()).forEach(function (key) { localStorage.removeItem(key); });
+        localStorage.removeItem(KEY_GUEST); currentUser = null; showAccount(null); showGate(true);
+        status('Guest data cleared. Sign in or continue as a new guest.', ''); return;
+      }
+      auth.signOut().then(function () { currentUser = null; showAccount(null); showGate(true); status('Signed out. Your cloud account data is safe.', ''); });
     });
   }
+  function showGate(show) { const gate = document.getElementById('cloudFirstGate'); if (gate) gate.classList.toggle('is-hidden', !show); }
+  function updateGate(active) { showGate(!active && localStorage.getItem(KEY_GUEST) !== '1'); }
+  function enterGuest() { localStorage.setItem(KEY_GUEST, '1'); localStorage.setItem(KEY_SEEN, '1'); showAccount(null); showGate(false); }
   function init() {
     mount();
     if (!window.firebase || !window.FORMION_FIREBASE_CONFIG ||
@@ -197,11 +224,12 @@
       db = firebase.database();
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
       auth.onAuthStateChanged(function (user) {
-        if (user) startSession(user);
+        if (user) { localStorage.removeItem(KEY_GUEST); startSession(user); }
         else {
           currentUser = null;
           if (remoteRef) { remoteRef.off(); remoteRef = null; }
           showAccount(null);
+          showGate(localStorage.getItem(KEY_GUEST) !== '1' && localStorage.getItem(KEY_SEEN) !== '1');
         }
       });
       const originalSet = Storage.prototype.setItem;
