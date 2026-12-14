@@ -12,6 +12,15 @@
         ".write": "auth != null && auth.uid === $uid",
         ".validate": "newData.hasChildren(['name','xp','minutes','sessions','updatedAt']) && newData.child('name').isString() && newData.child('name').val().length <= 50 && newData.child('xp').isNumber() && newData.child('xp').val() >= 0 && newData.child('minutes').isNumber() && newData.child('minutes').val() >= 0 && newData.child('sessions').isNumber() && newData.child('sessions').val() >= 0"
       }
+    },
+    "analytics": {
+      "events": {
+        ".read": "auth != null && auth.token.email === 'giyuiscooking@gmail.com'",
+        "$eventId": {
+          ".write": "!data.exists()",
+          ".validate": "newData.hasChildren(['day','page','session','createdAt']) && newData.child('day').isString() && newData.child('day').val().matches(/^\\\\d{4}-\\\\d{2}-\\\\d{2}$/) && newData.child('page').isString() && newData.child('page').val().matches(/^[a-z-]{1,30}$/) && newData.child('session').isString() && newData.child('session').val().length <= 80 && newData.child('createdAt').isNumber()"
+        }
+      }
     }
   }
 }
