@@ -100,13 +100,12 @@
     const ref = db.ref('users/' + user.uid);
     ref.once('value').then(function (snapshot) {
       const cloud = snapshot.val();
-      if (cloud && cloud.appData && (uidKey !== user.uid)) {
+      if (cloud && cloud.appData && uidKey !== user.uid) {
         restoreSnapshot(cloud.appData);
-      } else if (!cloud || !cloud.appData) {
-        return syncNow();
       }
       localStorage.setItem(KEY_UID, user.uid);
       connectRealtime(user.uid);
+      if (!cloud || !cloud.appData) return syncNow();
       status('Connected · your FORMION data is synced', 'online');
     }).catch(function (err) {
       status('Could not load cloud data · local mode remains available', 'pending');
