@@ -1,7 +1,7 @@
 const CACHE_NAME="formion-offline-v2";
 const CORE_FILES=[
- "./","./index.html","./style.css","./enhancements.css",
- "./data.js","./app.js","./enhancements.js","./cloud.js","./firebase-config.js",
+ "./","./index.html","./style.css","./enhancements.css","./social.css",
+ "./data.js","./app.js","./enhancements.js","./cloud.js","./social.js","./firebase-config.js",
  "./assets/formion-mark.svg","./manifest.webmanifest"
 ];
 self.addEventListener("install",event=>{
