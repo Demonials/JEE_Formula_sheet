@@ -5,6 +5,20 @@ const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const KEY = 'formion:v2:';
 const read = (k, d) => { try { const v=JSON.parse(localStorage.getItem(KEY+k)); return v===null||v===undefined?d:v; } catch { return d; } };
 const write = (k,v) => { try { localStorage.setItem(KEY+k,JSON.stringify(v)); return true; } catch { notify('Storage is full. Remove an old photo or note and try again.'); return false; } };
+function migrateLegacyStorage(){
+ const pairs=[['profile','profile'],['sessions','sessions'],['xp','xp'],['priority','priority'],['theme','theme'],['lastSessionDate','lastSessionDate'],['profileCreated','profileCreated'],['randomSeen','randomSeen'],['randomCurrent','randomCurrent']];
+ for(const [oldKey,newKey] of pairs){
+  const target=KEY+newKey,legacy='formion:'+oldKey;
+  if(localStorage.getItem(target)==null&&localStorage.getItem(legacy)!=null)localStorage.setItem(target,localStorage.getItem(legacy));
+ }
+ if(localStorage.getItem(KEY+'profile')==null){
+  for(const legacy of ['jeeProfile','formionProfile','profile']){
+   const raw=localStorage.getItem(legacy);if(!raw)continue;
+   try{const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'){localStorage.setItem(KEY+'profile',JSON.stringify(parsed));break;}}catch{}
+  }
+ }
+}
+
 const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify = msg => { const t=$('#toast'); if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);} };
@@ -188,7 +202,7 @@ function renderThemes(){
 function applyTheme(t){document.body.dataset.theme=t;document.documentElement.dataset.theme=t;write('theme',t);renderThemes();}
 function bind(){
  document.addEventListener('click',e=>{
-  const dockPage=e.target.closest('.v2-mobile-dock [data-page]');if(dockPage)$('.v2-mobile-dock button').forEach(x=>x.classList.toggle('is-current',x===dockPage));
+  const dockPage=e.target.closest('.v2-mobile-dock [data-page]');if(dockPage){$('.v2-mobile-dock button').forEach(x=>x.classList.toggle('is-current',x===dockPage));const n=dockPage.dataset.page;if(['dashboard','formulas','flashcards','revision','planner','focus','notes','syllabus'].includes(n)){e.preventDefault();const target=document.querySelector('#nav [data-page="'+n+'"]');if(target)target.click();return;}}
   const p=e.target.closest('[data-page]');if(p&&p.dataset.page){const n=p.dataset.page;if(['focusstudio','profile','sound','themes','about'].includes(n)){e.preventDefault();page(n);}}
   const pin=e.target.closest('[data-pin]');if(pin){const id=String(pin.dataset.pin),a=read('priority',[]);write('priority',a.includes(id)?a.filter(x=>x!==id):a.concat(id));renderDashboardV2();rankLibraryCards();}
   if(e.target.closest('[data-random-next]'))showRandom();
@@ -225,7 +239,7 @@ function init(){
   '<section class="page" id="page-about"><div class="page-intro"><div class="eyebrow">THE PEOPLE & PRINCIPLES BEHIND THE PRODUCT</div><h1>About <span>FORMION.</span></h1><p>A focused study workspace built to make consistent JEE preparation easier to organise.</p></div><div class="about-brand-card"><img src="assets/formion-mark.svg" alt="FORMION ascending brick symbol"><div><span class="eyebrow">SMALL BRICKS. BIG MILESTONES.</span><h2>Build progress, one block at a time.</h2><p>Each brick represents a small action—one concept understood, one revision completed, one focused session. Together, they build momentum.</p></div></div><div class="about-grid"><article class="widget-card about-card"><span class="eyebrow">DEVELOPER</span><h3>Udit Singh Dhakrey</h3><p>Independent developer behind FORMION, building practical tools for learning and focused work.</p><a href="https://github.com/Demonials" target="_blank" rel="noopener">GitHub · Demonials ↗</a></article><article class="widget-card about-card"><span class="eyebrow">PROJECT</span><h3>Powered by Demonials</h3><p>FORMION is developed and maintained under the Demonials project identity.</p><a href="https://github.com/Demonials/JEE_Formula_sheet" target="_blank" rel="noopener">Source repository ↗</a></article><article class="widget-card about-card"><span class="eyebrow">DOCUMENTATION</span><h3>How FORMION works</h3><p>Read setup instructions, feature notes, data-accuracy limitations, local storage behaviour and WebView / APK notes.</p><a href="https://github.com/Demonials/JEE_Formula_sheet#readme" target="_blank" rel="noopener">Read the project README ↗</a></article><article class="widget-card about-card"><span class="eyebrow">PRIVACY BY DEFAULT</span><h3>Your workspace stays local</h3><p>Profile, planner, notes, revision progress and focus history are stored in this browser on this device. They are not an online account or cloud sync.</p></article></div><div class="about-footnote">FORMION is an independent study companion, not an official JEE / NTA / IIT product. Always verify exam requirements and academic content against official sources.</div></section>';
  $('#page-syllabus').insertAdjacentHTML('afterend',pages);
  document.body.dataset.theme=read('theme','forest');document.documentElement.dataset.theme=read('theme','forest');
- bind();renderDashboardV2();renderProfile();renderFocus();renderSound();renderThemes();showFirstRun();const library=$('#formulaResults');if(library){const observer=new MutationObserver(rankLibraryCards);observer.observe(library,{childList:true});rankLibraryCards();}
+ bind();renderDashboardV2();renderProfile();renderFocus();renderSound();renderThemes();showFirstRun();window.addEventListener('formion:cloud-restored',()=>{migrateLegacyStorage();renderDashboardV2();renderProfile();});const library=$('#formulaResults');if(library){const observer=new MutationObserver(rankLibraryCards);observer.observe(library,{childList:true});rankLibraryCards();}
  const last=read('lastSessionDate',''),diff=last?Math.floor((new Date(today()+'T12:00:00')-new Date(last+'T12:00:00'))/86400000):0;
  if(diff>1)notify('A missed day does not erase your progress. Start with one manageable task today.');
 }
