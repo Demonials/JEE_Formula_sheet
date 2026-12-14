@@ -102,6 +102,9 @@
       const cloud = snapshot.val();
       if (cloud && cloud.appData && uidKey !== user.uid) {
         restoreSnapshot(cloud.appData);
+      } else if ((!cloud || !cloud.appData) && uidKey && uidKey !== user.uid) {
+        // Never copy a previously signed-in account's local data into a different account.
+        restoreSnapshot({});
       }
       localStorage.setItem(KEY_UID, user.uid);
       connectRealtime(user.uid);
