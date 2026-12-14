@@ -7,7 +7,7 @@
   const KEY_SEEN = 'formion:cloud:launchSeen';
   const PREFIXES = ['formion:', 'formion:v2:'];
   let auth = null, db = null, currentUser = null, syncTimer = null;
-  let applyingRemote = false, lastLocalWriteAt = 0, remoteRef = null;
+  let applyingRemote = false, lastLocalWriteAt = 0, remoteRef = null, authReady = false, previousUid = null;
 
   function isAppKey(key) {
     return PREFIXES.some(function (p) { return key.indexOf(p) === 0; }) &&
@@ -53,6 +53,19 @@
       el.appendChild(document.createTextNode(message));
     }
     el.className = 'cloud-status ' + (kind || '');
+  }
+  function celebrateAccount(user) {
+    if (!user) return;
+    const created = user.metadata && user.metadata.creationTime && user.metadata.lastSignInTime && Math.abs(new Date(user.metadata.lastSignInTime) - new Date(user.metadata.creationTime)) < 15000;
+    const overlay = document.createElement('div');
+    overlay.className = 'formion-celebration';
+    overlay.innerHTML = '<div class="formion-celebration-card"><div class="formion-celebration-mark">F<span>✦</span></div><small>' + (created ? 'ACCOUNT CREATED' : 'WELCOME BACK') + '</small><h2>' + (created ? 'Your journey begins.' : 'Good to have you back.') + '</h2><p>' + (created ? 'Your FORMION account is ready. Build your own rhythm, one focused session at a time.' : 'Your workspace is connected. Pick up where you left off.') + '</p><div class="formion-celebration-line"><i></i></div><button type="button">Let’s go ↗</button></div>';
+    document.body.appendChild(overlay);
+    requestAnimationFrame(function () { overlay.classList.add('is-visible'); });
+    const close = function () { overlay.classList.remove('is-visible'); setTimeout(function () { overlay.remove(); }, 350); };
+    overlay.querySelector('button').addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    setTimeout(close, 5200);
   }
   function showAccount(user) {
     const signed = !!user;
@@ -224,6 +237,8 @@
       db = firebase.database();
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
       auth.onAuthStateChanged(function (user) {
+        if (authReady && user && !previousUid) celebrateAccount(user);
+        authReady = true; previousUid = user ? user.uid : null;
         if (user) { localStorage.removeItem(KEY_GUEST); startSession(user); }
         else {
           currentUser = null;
