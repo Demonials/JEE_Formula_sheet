@@ -101,3 +101,23 @@ The formula database and chapter map are study aids. Deduplication does not esta
 ### Credits and independence
 
 FORMION is an independent Demonials project and is not affiliated with, endorsed by, or an official product of NTA, JEE Main, JEE Advanced or any IIT.
+
+
+## Email accounts and cloud sync
+
+FORMION supports Firebase Email/Password Authentication (no Google OAuth). The app remains local-first: formulas and study tools work offline, while signed-in user data syncs to Realtime Database when online.
+
+### One-time Firebase setup
+
+1. Create or select a Firebase project and register a Web App.
+2. In **Authentication → Sign-in method**, enable **Email/Password**.
+3. Create a **Realtime Database** instance.
+4. Copy the Web App config into `firebase-config.js` (replace every `PASTE_...` value).
+5. In Realtime Database → Rules, publish the contents of `database.rules.json`.
+6. In Authentication → Settings → Authorized domains, add `formion.vercel.app`. The HTML-to-APK Builder WebView does not need a made-up `file://` authorized domain for email/password auth.
+
+The web config contains public client identifiers only. Never commit service-account JSON or admin credentials. Database rules restrict each signed-in account to its own `/users/{uid}` record.
+
+### Android wrapper and offline use
+
+The static app and its localStorage workspace remain usable offline after the app assets have been loaded. Authentication, password reset and cloud sync require internet. Local edits are queued by remaining in local storage and are pushed when connectivity returns. The Android wrapper should load the packaged local project files; the Firebase config must be included in the packaged project.
